@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل پزشک - دکتر نیلوفر محمدی زیارانی</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/vazir-font@27.2.0/dist/font-face.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Vazir', sans-serif;
+      background-color: #F5F5F5;
+      color: #333;
+    }
+    .navbar {
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .section {
+      padding: 3rem 1rem;
+      background-color: #FFFFFF;
+      margin: 1rem 0;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .form-input {
+      border: 1px solid #E0E0E0;
+      border-radius: 0.25rem;
+      padding: 0.5rem;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    .btn {
+      background-color: #4CAF50;
+      color: #FFFFFF;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.25rem;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #45a049;
+    }
+    .review, .appointment {
+      background-color: #F5F5F5;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .panel-login {
+      max-width: 400px;
+      margin: 4rem auto;
+      text-align: center;
+    }
+    footer {
+      background-color: #E0E0E0;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .footer-divider {
+      border-top: 1px solid #ccc;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold flex items-center">
+        <i class="fas fa-heart-pulse mr-2"></i> پنل پزشک
+      </h1>
+      <a href="index.html" class="btn"><i class="fas fa-home mr-1"></i> بازگشت به صفحه اصلی</a>
+    </div>
+  </nav>
+
+  <!-- Login Section -->
+  <section class="section container mx-auto">
+    <div class="panel-login" id="login-section">
+      <h2 class="text-3xl font-bold mb-4"><i class="fas fa-lock mr-2"></i> ورود به پنل پزشک</h2>
+      <input type="text" id="username" class="form-input" placeholder="نام کاربری (dr_niloufar)" required>
+      <input type="password" id="panel-password" class="form-input" placeholder="رمز عبور (dr123)" required>
+      <button onclick="loginPanel()" class="btn"><i class="fas fa-sign-in-alt mr-1"></i> ورود</button>
+    </div>
+    <div id="panel-content" class="hidden">
+      <h2 class="text-3xl font-bold mb-4"><i class="fas fa-user-md mr-2"></i> پنل پزشک</h2>
+      <h3 class="text-xl font-semibold">نوبت‌ها</h3>
+      <div id="panel-appointments" class="mb-4"></div>
+      <h3 class="text-xl font-semibold">نظرات</h3>
+      <div id="panel-reviews" class="mb-4"></div>
+      <h3 class="text-xl font-semibold">تصاویر بیماران</h3>
+      <input type="file" id="patient-image" accept="image/*" class="form-input">
+      <div id="image-previews" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-xl font-bold mb-2"><i class="fas fa-info-circle mr-2"></i> درباره پنل</h3>
+        <p>این پنل برای مدیریت نوبت‌ها، نظرات و تصاویر بیماران طراحی شده است.</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold mb-2"><i class="fas fa-map-marker-alt mr-2"></i> اطلاعات تماس</h3>
+        <p><i class="fas fa-phone mr-2"></i> تلفن: 09205309553</p>
+        <p><i class="fas fa-envelope mr-2"></i> ایمیل: info@dr-mohammadi.com</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold mb-2"><i class="fas fa-link mr-2"></i> لینک‌های مرتبط</h3>
+        <ul>
+          <li><a href="https://www.paziresh24.com/dr/%D8%AF%DA%A9%D8%AA%D8%B1-%D9%86%DB%8C%D9%84%D9%88%D9%81%D8%B1-%D9%85%D8%AD%D9%85%D8%AF%DB%8C-%D8%B2%DB%8C%D8%A7%D8%B1%D8%A7%D9%86%DB%8C-1/" target="_blank" class="hover:text-green-600">پذیرش24</a></li>
+          <li><a href="https://www.instagram.com/dr.niloofar_mohammadi/" target="_blank" class="hover:text-green-600">اینستاگرام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <p>© 2025 کلینیک قلب و عروق دکتر نیلوفر محمدی زیارانی - تمامی حقوق محفوظ است.</p>
+  </footer>
+
+  <script>
+    // Initialize localStorage for images
+    if (!localStorage.getItem('images')) {
+      localStorage.setItem('images', JSON.stringify([]));
+    }
+
+    // Login Functionality
+    function loginPanel() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('panel-password').value;
+      if (username === 'dr_niloufar' && password === 'dr123') {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('panel-content').classList.remove('hidden');
+        updatePanelAppointments();
+        updatePanelReviews();
+        updateImagePreviews();
+      } else {
+        alert('نام کاربری یا رمز عبور نادرست است');
+      }
+    }
+
+    // Update Panel Appointments
+    function updatePanelAppointments() {
+      const appointmentsList = document.getElementById('panel-appointments');
+      const appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+      appointmentsList.innerHTML = '';
+      appointments.forEach(apt => {
+        const div = document.createElement('div');
+        div.className = 'appointment';
+        div.innerHTML = `
+          <p class="font-semibold"><i class="fas fa-user mr-1"></i> نام: ${apt.name}</p>
+          <p><i class="fas fa-phone mr-1"></i> تلفن: ${apt.phone}</p>
+          <p><i class="fas fa-envelope mr-1"></i> ایمیل: ${apt.email || 'ندارد'}</p>
+          <p><i class="fas fa-calendar mr-1"></i> زمان: ${new Date(apt.datetime).toLocaleString('fa-IR')}</p>
+        `;
+        appointmentsList.appendChild(div);
+      });
+    }
+
+    // Update Panel Reviews
+    function updatePanelReviews() {
+      const reviewsList = document.getElementById('panel-reviews');
+      const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+      reviewsList.innerHTML = '';
+      reviews.forEach(review => {
+        const div = document.createElement('div');
+        div.className = 'review';
+        div.innerHTML = `
+          <p class="font-semibold"><i class="fas fa-user mr-1"></i> ${review.name} - ${'★'.repeat(review.rating)}</p>
+          <p><i class="fas fa-comment mr-1"></i> ${review.comment}</p>
+        `;
+        reviewsList.appendChild(div);
+      });
+    }
+
+    // Image Upload and Preview
+    document.getElementById('patient-image').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const images = JSON.parse(localStorage.getItem('images'));
+          images.push(event.target.result);
+          localStorage.setItem('images', JSON.stringify(images));
+          updateImagePreviews();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function updateImagePreviews() {
+      const imagePreviews = document.getElementById('image-previews');
+      const images = JSON.parse(localStorage.getItem('images'));
+      imagePreviews.innerHTML = '';
+      images.forEach(img => {
+        const imgElement = document.createElement('img');
+        imgElement.src = img;
+        imgElement.alt = 'تصویر بیمار';
+        imgElement.className = 'w-full h-32 object-cover rounded';
+        imagePreviews.appendChild(imgElement);
+      });
+    }
+  </script>
+</body>
+</html>

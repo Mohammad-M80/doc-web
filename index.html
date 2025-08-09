@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دکتر نیلوفر محمدی زیارانی - متخصص قلب و عروق</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/vazir-font@27.2.0/dist/font-face.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Vazir', sans-serif;
+            background-color: #F8F8F8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Section */
+        .section {
+            padding: 3rem 0;
+        }
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background-color: #4CAF50;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: 1rem 0;
+        }
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-logo i {
+            margin-left: 0.5rem;
+            color: #4CAF50;
+        }
+        .navbar-menu {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .navbar-link {
+            color: #333;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+        .navbar-link:hover {
+            color: #4CAF50;
+        }
+        .navbar-link i {
+            margin-left: 0.25rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Banner */
+        .banner {
+            background: linear-gradient(90deg, #6CC48A, #4CAF50);
+            color: #FFFFFF;
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        /* Slider */
+        .slider {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        .slider-text {
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 0 1.5rem;
+            z-index: 5;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.75rem;
+            z-index: 10;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background-color: #FFFFFF;
+            transform: scale(1.3);
+        }
+        
+        /* Cards */
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        .card-icon {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .card-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Disease Cards */
+        .disease-card {
+            background-color: #FFFFFF;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .disease-header {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #F0F5F2;
+        }
+        .disease-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #333;
+        }
+        .disease-icon {
+            color: #4CAF50;
+            transition: transform 0.3s ease;
+        }
+        .disease-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .disease-card.active .disease-content {
+            max-height: 500px;
+            padding: 1rem 1.5rem 1.5rem;
+        }
+        .disease-card.active .disease-icon {
+            transform: rotate(180deg);
+        }
+        .disease-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        .disease-image {
+            width: 100%;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #444;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 0.375rem;
+            font-family: 'Vazir', sans-serif;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background-color: #4CAF50;
+            color: #FFFFFF;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+        }
+        .btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        .btn i {
+            margin-left: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        /* Reviews */
+        .review {
+            background-color: #FFFFFF;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1rem;
+            border-right: 4px solid #4CAF50;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        .review-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .review-rating {
+            color: #FFC107;
+            font-size: 0.9rem;
+        }
+        .review-text {
+            color: #555;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        .review-date {
+            font-size: 0.8rem;
+            color: #888;
+            text-align: left;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(180deg, #E0E0E0, #D4F4E2);
+            padding: 3rem 0 1.5rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #388E3C;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .footer-logo i {
+            margin-left: 0.5rem;
+        }
+        .footer-about {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        .footer-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        .footer-title i {
+            margin-left: 0.5rem;
+            color: #4CAF50;
+        }
+        .footer-link {
+            display: block;
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover {
+            color: #4CAF50;
+        }
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .footer-contact-item i {
+            margin-left: 0.5rem;
+            color: #4CAF50;
+            margin-top: 0.2rem;
+        }
+        .footer-divider {
+            border-top: 1px solid #ccc;
+            margin: 2rem 0;
+        }
+        .footer-copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-link {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            color: #388E3C;
+            transform: scale(1.2);
+        }
+        
+        /* Newsletter */
+        .newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+        }
+        .newsletter-input {
+            flex: 1;
+            padding: 0.7rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 0.375rem 0 0 0.375rem;
+            font-family: 'Vazir', sans-serif;
+        }
+        .newsletter-btn {
+            padding: 0 1.25rem;
+            background-color: #4CAF50;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 0 0.375rem 0.375rem 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .newsletter-btn:hover {
+            background-color: #45a049;
+        }
+        
+        /* Scroll to Top */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 45px;
+            height: 45px;
+            background-color: #4CAF50;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 50;
+        }
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .scroll-to-top:hover {
+            background-color: #45a049;
+        }
+        
+        /* Grid */
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, 1fr);
+        }
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .grid-cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .gap-6 {
+            gap: 1.5rem;
+        }
+        .gap-8 {
+            gap: 2rem;
+        }
+        
+        /* Flex */
+        .flex-col {
+            flex-direction: column;
+        }
+        .flex-row {
+            flex-direction: row;
+        }
+        .flex-row-reverse {
+            flex-direction: row-reverse;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .justify-center {
+            justify-content: center;
+        }
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+        
+        /* Text */
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        
+        /* Images */
+        .responsive-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-button {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #4CAF50;
+            cursor: pointer;
+        }
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            background-color: #FFFFFF;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+        .mobile-menu-link {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: #333;
+            border-bottom: 1px solid #F0F0F0;
+            transition: background-color 0.3s ease;
+        }
+        .mobile-menu-link:hover {
+            background-color: #F5F5F5;
+        }
+        .mobile-menu-link i {
+            margin-left: 0.5rem;
+        }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 3rem;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .md\:flex-row {
+                flex-direction: row;
+            }
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .md\:w-1\/2 {
+                width: 50%;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .navbar-menu {
+                display: none;
+            }
+            .mobile-menu-button {
+                display: block;
+            }
+            .slider {
+                height: 300px;
+            }
+            .slider-text {
+                font-size: 1.8rem;
+            }
+            .grid-cols-1 {
+                grid-template-columns: 1fr;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .newsletter-input, .newsletter-btn {
+                border-radius: 0.375rem;
+                width: 100%;
+            }
+            .newsletter-btn {
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner -->
+    <div class="banner">
+        <p>همین امروز نوبت خود را رزرو کنید و سلامت قلب خود را تضمین کنید!</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="navbar-logo">
+                <i class="fas fa-heart-pulse"></i> دکتر نیلوفر محمدی زیارانی
+            </a>
+            
+          <div class="navbar-menu hidden md:flex items-center gap-6">
+              <a href="#home" class="navbar-link px-3 py-2 rounded-md transition-all duration-300 hover:bg-green-50 hover:text-green-700">
+                  <i class="fas fa-home ml-1 text-green-600"></i> خانه
+              </a>
+              <a href="#about" class="navbar-link px-3 py-2 rounded-md transition-all duration-300 hover:bg-green-50 hover:text-green-700">
+                  <i class="fas fa-user-md ml-1 text-green-600"></i> درباره
+              </a>
+              <a href="#services" class="navbar-link px-3 py-2 rounded-md transition-all duration-300 hover:bg-green-50 hover:text-green-700">
+                  <i class="fas fa-stethoscope ml-1 text-green-600"></i> خدمات
+              </a>
+              <a href="#diseases" class="navbar-link px-3 py-2 rounded-md transition-all duration-300 hover:bg-green-50 hover:text-green-700">
+                  <i class="fas fa-heartbeat ml-1 text-green-600"></i> بیماری‌ها
+              </a>
+              <a href="#appointment" class="navbar-link px-3 py-2 rounded-md transition-all duration-300 hover:bg-green-50 hover:text-green-700">
+                  <i class="fas fa-calendar-check ml-1 text-green-600"></i> نوبت‌دهی
+              </a>
+              <a href="#reviews" class="navbar-link px-3 py-2 rounded-md transition-all duration-300 hover:bg-green-50 hover:text-green-700">
+                  <i class="fas fa-comments ml-1 text-green-600"></i> نظرات
+              </a>
+              <a href="panel.html" class="btn bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-all duration-300 hover:shadow-md">
+                  <i class="fas fa-lock ml-1"></i> ورود به پنل
+              </a>
+          </div>
+            
+            <button class="mobile-menu-button md:hidden">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="mobile-menu md:hidden">
+                <a href="#home" class="mobile-menu-link"><i class="fas fa-home"></i> خانه</a>
+                <a href="#about" class="mobile-menu-link"><i class="fas fa-user-md"></i> درباره</a>
+                <a href="#services" class="mobile-menu-link"><i class="fas fa-stethoscope"></i> خدمات</a>
+                <a href="#diseases" class="mobile-menu-link"><i class="fas fa-heartbeat"></i> بیماری‌ها</a>
+                <a href="#appointment" class="mobile-menu-link"><i class="fas fa-calendar-check"></i> نوبت‌دهی</a>
+                <a href="#reviews" class="mobile-menu-link"><i class="fas fa-comments"></i> نظرات</a>
+                <a href="panel.html" class="mobile-menu-link"><i class="fas fa-lock"></i> ورود به پنل</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slider -->
+    <section id="home" class="slider">
+        <div class="slide active" style="background-image: url('./images/firstSlider/1.png')">
+            <div class="slide-overlay"></div>
+            <h2 class="slider-text">سلامت قلب شما اولویت ماست</h2>
+        </div>
+        <div class="slide" style="background-image: url('./images/firstSlider/2.jpg')">
+            <div class="slide-overlay"></div>
+            <h2 class="slider-text">تخصص و تجربه در خدمت شما</h2>
+        </div>
+        <div class="slide" style="background-image: url('./images/firstSlider/3.jpg')">
+            <div class="slide-overlay"></div>
+            <h2 class="slider-text">مراقبت فردی برای بهترین نتایج</h2>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-white">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-user-md ml-2"></i> درباره دکتر نیلوفر محمدی زیارانی</h2>
+            
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/3 flex justify-center">
+                    <img src="./images/frame.jpg" alt="تصویر دکتر نیلوفر محمدی زیارانی" class="w-64 h-64 rounded-full object-cover shadow-lg border-4 border-green-100">
+                </div>
+                
+                <div class="md:w-2/3">
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        دکتر نیلوفر محمدی زیارانی، متخصص قلب و عروق با بورد تخصصی از دانشگاه علوم پزشکی شهید بهشتی تهران، دارای تجربه گسترده در تشخیص، پیشگیری و درمان انواع بیماری‌های قلبی و عروقی است. ایشان با رویکردی بیمارمحور و با استفاده از روش‌های نوین و تجهیزات پیشرفته، به بیماران خود خدمات با کیفیت بالا ارائه می‌دهند.
+                    </p>
+                    
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        از جمله دستاوردهای برجسته ایشان می‌توان به همکاری فعال با بیمارستان‌های معتبر تهران از جمله بیمارستان تریتا و ارائه مشاوره تخصصی اشاره کرد. هدف اصلی دکتر محمدی زیارانی، ارتقای سلامت قلب و بهبود کیفیت زندگی بیماران عزیز می‌باشد.
+                    </p>
+                    
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-lg mb-3 text-green-800"><i class="fas fa-map-marker-alt ml-2"></i> آدرس مطب‌ها:</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-location-dot ml-2 mt-1 text-green-600"></i>
+                                <span class="text-gray-700">تهران، شهرک غرب، بلوار فرحزادی، مجتمع پزشکی آتیه ۲، طبقه ۱۷، کلینیک قلب آتیه</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-location-dot ml-2 mt-1 text-green-600"></i>
+                                <span class="text-gray-700">تهران، سعادت آباد، خیابان سرو غربی، خیابان بخشایش، روبروی بیمارستان عرفان، ساختمان افتخار، طبقه ۴، واحد ۴۰۶</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section bg-gray-50">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-stethoscope ml-2"></i> خدمات ما</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="card-title">کنترل فشار خون</h3>
+                    <p class="card-text">ارزیابی دقیق و مدیریت فشار خون بالا با روش‌های درمانی و پیشگیرانه نوین.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h3 class="card-title">تشخیص و درمان آریتمی قلبی</h3>
+                    <p class="card-text">بررسی و درمان انواع اختلالات ریتمی قلب با بهره‌گیری از تکنولوژی‌های پیشرفته.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <h3 class="card-title">درمان نارسایی قلبی و اختلالات دریچه</h3>
+                    <p class="card-text">مدیریت جامع نارسایی قلبی و درمان مشکلات مربوط به دریچه‌های قلب.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3 class="card-title">تشخیص اختلالات عروق کرونری</h3>
+                    <p class="card-text">بررسی کامل و درمان مؤثر مشکلات عروق کرونری جهت بهبود جریان خون قلب.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <h3 class="card-title">درمان واریس به روش اسکلروتراپی</h3>
+                    <p class="card-text">درمان ایمن و مؤثر رگ‌های واریسی با استفاده از روش نوین اسکلروتراپی.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="card-title">هولتر ریتم قلب و فشار خون</h3>
+                    <p class="card-text">نظارت طولانی‌مدت و دقیق بر ریتم قلب و فشار خون برای تشخیص جامع.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">تفسیر اسکن هسته‌ای قلب</h3>
+                    <p class="card-text">تحلیل تخصصی اسکن‌های هسته‌ای قلب برای تشخیص دقیق بیماری‌ها.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <h3 class="card-title">نوار قلب (ECG)</h3>
+                    <p class="card-text">تشخیص آریتمی‌ها و سایر مشکلات الکتریکی قلب با نوار قلب استاندارد.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Diseases Section -->
+    <section id="diseases" class="section bg-white">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-heartbeat ml-2"></i> اطلاعات بیماری‌های قلبی</h2>
+            
+            <div class="space-y-4">
+                <div class="disease-card">
+                    <div class="disease-header">
+                        <h3 class="disease-title">فشار خون بالا</h3>
+                        <i class="fas fa-chevron-down disease-icon"></i>
+                    </div>
+                    <div class="disease-content">
+                        <p class="disease-text">
+                            فشار خون بالا یکی از شایع‌ترین بیماری‌های قلبی عروقی است که می‌تواند بدون علائم آشکار، به قلب و عروق آسیب جدی وارد کند. کنترل آن از طریق رژیم غذایی سالم, ورزش منظم و در صورت نیاز، داروهای مناسب حیاتی است. این وضعیت اگر درمان نشود، خطر حمله قلبی، سکته مغزی و نارسایی کلیه را افزایش می‌دهد.
+                        </p>
+                        <img src="https://via.placeholder.com/600x350/A5D6A7/FFFFFF?text=تصویر+فشار+خون+بالا" alt="فشار خون بالا" class="disease-image">
+                    </div>
+                </div>
+                
+                <div class="disease-card">
+                    <div class="disease-header">
+                        <h3 class="disease-title">بیماری عروق کرونر</h3>
+                        <i class="fas fa-chevron-down disease-icon"></i>
+                    </div>
+                    <div class="disease-content">
+                        <p class="disease-text">
+                            این بیماری ناشی از تجمع پلاک‌های چربی در دیواره عروق کرونر (شریان‌های تغذیه‌کننده قلب) است که منجر به باریک شدن آن‌ها و کاهش جریان خون به عضله قلب می‌شود. علائم می‌تواند شامل درد قفسه سینه (آنژین)، تنگی نفس و خستگی باشد. تشخیص زودهنگام و درمان مناسب برای پیشگیری از حملات قلبی ضروری است.
+                        </p>
+                        <img src="https://via.placeholder.com/600x350/A5D6A7/FFFFFF?text=تصویر+عروق+کرونر" alt="بیماری عروق کرونر" class="disease-image">
+                    </div>
+                </div>
+                
+                <div class="disease-card">
+                    <div class="disease-header">
+                        <h3 class="disease-title">نارسایی قلبی</h3>
+                        <i class="fas fa-chevron-down disease-icon"></i>
+                    </div>
+                    <div class="disease-content">
+                        <p class="disease-text">
+                            نارسایی قلبی زمانی رخ می‌دهد که قلب قادر به پمپاژ خون کافی برای تأمین نیازهای بدن نیست. این وضعیت می‌تواند ناشی از بیماری‌های مختلفی مانند فشار خون بالا، حملات قلبی یا بیماری دریچه‌ها باشد. درمان شامل دارو، تغییر سبک زندگی و در موارد شدید، جراحی یا کاشت دستگاه‌های حمایتی است.
+                        </p>
+                        <img src="https://via.placeholder.com/600x350/A5D6A7/FFFFFF?text=تصویر+نارسایی+قلبی" alt="نارسایی قلبی" class="disease-image">
+                    </div>
+                </div>
+                
+                <div class="disease-card">
+                    <div class="disease-header">
+                        <h3 class="disease-title">آریتمی قلبی</h3>
+                        <i class="fas fa-chevron-down disease-icon"></i>
+                    </div>
+                    <div class="disease-content">
+                        <p class="disease-text">
+                            آریتمی به هرگونه ضربان غیرطبیعی قلب گفته می‌شود؛ چه ضربان خیلی کند (برادی‌کاردی)، چه خیلی سریع (تاکی‌کاردی) و چه نامنظم. برخی آریتمی‌ها بی‌ضرر هستند، اما برخی دیگر می‌توانند خطرناک باشند و نیاز به تشخیص دقیق با نوار قلب، هولتر و درمان با دارو، ابلیشن یا کاشت پیس‌میکر دارند.
+                        </p>
+                        <img src="https://via.placeholder.com/600x350/A5D6A7/FFFFFF?text=تصویر+آریتمی+قلبی" alt="آریتمی قلبی" class="disease-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="section bg-gray-50">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-calendar-check ml-2"></i> نوبت‌دهی آنلاین</h2>
+            
+            <div class="flex flex-col md:flex-row-reverse gap-8 items-center">
+                <div class="md:w-1/2">
+                    <img src="./images/Untitled design (1).png" alt="رزرو نوبت آنلاین" class="responsive-image">
+                </div>
+                
+                <div class="md:w-1/2">
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        برای رزرو نوبت ویزیت با دکتر نیلوفر محمدی زیارانی، لطفاً فرم زیر را تکمیل کنید. همچنین می‌توانید از طریق پلتفرم‌های رسمی نوبت‌دهی نیز اقدام نمایید.
+                    </p>
+                    
+                    <form id="appointment-form" class="space-y-4">
+                        <div class="form-group">
+                            <label for="name" class="form-label">نام و نام خانوادگی:</label>
+                            <input type="text" id="name" class="form-input" placeholder="نام و نام خانوادگی خود را وارد کنید" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">شماره تلفن:</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="مثال: 09123456789" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">ایمیل (اختیاری):</label>
+                            <input type="email" id="email" class="form-input" placeholder="example@gmail.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="datetime" class="form-label">تاریخ و زمان نوبت:</label>
+                            <input type="datetime-local" id="datetime" class="form-input" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-block"><i class="fas fa-check"></i> ثبت نوبت</button>
+                        
+                        <p id="appointment-message" class="text-green-600 font-medium text-center hidden">
+                            ✅ نوبت شما با موفقیت ثبت شد! به زودی با شما تماس خواهیم گرفت.
+                        </p>
+                    </form>
+                    
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="https://www.paziresh24.com/dr/%D8%AF%DA%A9%D8%AA%D8%B1-%D9%86%DB%8C%D9%84%D9%88%D9%81%D8%B1-%D9%85%D8%AD%D9%85%D8%AF%DB%8C-%D8%B2%DB%8C%D8%A7%D8%B1%D8%A2%D9%86%DB%8C-1/" target="_blank" class="btn btn-secondary">
+                            <i class="fas fa-external-link-alt"></i> رزرو از پذیرش24
+                        </a>
+                        <a href="https://nobat.ir/doctor/%D8%AF%DA%A9%D8%AA%D8%B1-%D9%86%DB%8C%D9%84%D9%88%D9%81%D8%B1-%D9%85%D8%AD%D9%85%D8%AF%DB%8C-%D8%B2%DB%8C%D8%A7%D8%B1%D8%A2%D9%86%DB%8C-%D8%AA%D9%87%D8%B1%D8%A2%D9%86/dr-1223140/" target="_blank" class="btn btn-secondary">
+                            <i class="fas fa-external-link-alt"></i> رزرو از نوبت.آی‌آر
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section bg-white">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-comments ml-2"></i> نظرات بیماران</h2>
+            
+            <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- Reviews will be loaded here dynamically -->
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="md:w-1/2">
+                    <img src="./images/Untitled design (2).png" alt="ثبت نظر بیماران" class="responsive-image">
+                </div>
+                
+                <div class="md:w-1/2">
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        تجربه خود را با ما در میان بگذارید. نظرات و پیشنهادات شما به ما کمک می‌کند تا خدمات بهتری ارائه دهیم.
+                    </p>
+                    
+                    <form id="review-form" class="space-y-4">
+                        <div class="form-group">
+                            <label for="review-name" class="form-label">نام شما:</label>
+                            <input type="text" id="review-name" class="form-input" placeholder="نام خود را وارد کنید" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="review-rating" class="form-label">امتیاز:</label>
+                            <select id="review-rating" class="form-input" required>
+                                <option value="">یک امتیاز انتخاب کنید</option>
+                                <option value="5">⭐️⭐️⭐️⭐️⭐️ (عالی)</option>
+                                <option value="4">⭐️⭐️⭐️⭐️ (خیلی خوب)</option>
+                                <option value="3">⭐️⭐️⭐️ (متوسط)</option>
+                                <option value="2">⭐️⭐️ (ضعیف)</option>
+                                <option value="1">⭐️ (خیلی ضعیف)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="review-comment" class="form-label">نظر شما:</label>
+                            <textarea id="review-comment" class="form-input form-textarea" placeholder="نظر خود را بنویسید..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-block"><i class="fas fa-paper-plane"></i> ارسال نظر</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Section -->
+    <section id="links" class="section bg-gray-50">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-link ml-2"></i> لینک‌های مرتبط</h2>
+            
+            <p class="text-gray-700 mb-8 text-center max-w-2xl mx-auto leading-relaxed">
+                برای رزرو نوبت رسمی، مشاهده نظرات بیشتر بیماران، یا دنبال کردن نکات سلامتی قلب و به‌روزرسانی‌ها، از لینک‌های مفید زیر بازدید کنید.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="https://www.paziresh24.com/dr/%D8%AF%DA%A9%D8%AA%D8%B1-%D9%86%DB%8C%D9%84%D9%88%D9%81%D8%B1-%D9%85%D8%AD%D9%85%D8%AF%DB%8C-%D8%B2%DB%8C%D8%A7%D8%B1%D8%A2%D9%86%DB%8C-1/" target="_blank" class="card hover:no-underline">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="card-title">پروفایل دکتر در پذیرش24</h3>
+                    <p class="card-text">رزرو نوبت آنلاین، مشاهده پروفایل کامل و نظرات بیماران.</p>
+                </a>
+                
+                <a href="https://nobat.ir/doctor/%D8%AF%DA%A9%D8%AA%D8%B1-%D9%86%DB%8C%D9%84%D9%88%D9%81%D8%B1-%D9%85%D8%AD%D9%85%D8%AF%DB%8C-%D8%B2%DB%8C%D8%A7%D8%B1%D8%A2%D9%86%DB%8C-%D8%AA%D9%87%D8%B1%D8%A2%D9%86/dr-1223140/" target="_blank" class="card hover:no-underline">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="card-title">نوبت‌دهی آنلاین در نوبت.آی‌آر</h3>
+                    <p class="card-text">سیستم نوبت‌دهی پیشرفته و دسترسی به جدول زمان‌بندی.</p>
+                </a>
+                
+                <a href="https://www.instagram.com/dr.niloofar_mohammadi/" target="_blank" class="card hover:no-underline">
+                    <div class="card-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3 class="card-title">اینستاگرام دکتر</h3>
+                    <p class="card-text">دنبال کردن نکات سلامتی قلب، مطالب آموزشی و به‌روزرسانی‌ها.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-heart-pulse"></i> دکتر نیلوفر محمدی زیارانی
+                    </div>
+                    <p class="footer-about">
+                        کلینیک قلب و عروق دکتر نیلوفر محمدی زیارانی با تمرکز بر سلامت قلب بیماران و ارائه خدمات پیشرفته، به بهبود کیفیت زندگی شما متعهد است. اعتماد شما سرمایه ماست.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title"><i class="fas fa-map-marker-alt"></i> اطلاعات تماس</h3>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>تلفن: 09205309553</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>ایمیل: info@dr-mohammadi.com</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-hospital"></i>
+                        <span>تهران، شهرک غرب، بلوار فرحزادی، مجتمع پزشکی آتیه ۲، طبقه ۱۷</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-hospital"></i>
+                        <span>تهران، سعادت آباد، خیابان سرو غربی، ساختمان افتخار، طبقه ۴</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title"><i class="fas fa-compass"></i> لینک‌های سریع</h3>
+                    <a href="#home" class="footer-link">خانه</a>
+                    <a href="#about" class="footer-link">درباره ما</a>
+                    <a href="#services" class="footer-link">خدمات</a>
+                    <a href="#diseases" class="footer-link">بیماری‌ها</a>
+                    <a href="#appointment" class="footer-link">نوبت‌دهی</a>
+                    <a href="#reviews" class="footer-link">نظرات</a>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title"><i class="fas fa-envelope-open-text"></i> خبرنامه</h3>
+                    <p class="footer-about">
+                        برای دریافت جدیدترین نکات سلامتی قلب، مقالات آموزشی و به‌روزرسانی‌های کلینیک، ایمیل خود را وارد کنید.
+                    </p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="ایمیل شما">
+                        <button type="submit" class="newsletter-btn">اشتراک</button>
+                    </form>
+                    
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/dr.niloofar_mohammadi/" target="_blank" class="social-link" aria-label="اینستاگرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/989205309553" target="_blank" class="social-link" aria-label="واتساپ">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            <p class="footer-copyright">© 2025 کلینیک قلب و عروق دکتر نیلوفر محمدی زیارانی - تمامی حقوق محفوظ است. | طراحی شده با ❤️</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="scroll-to-top" aria-label="بازگشت به بالا">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Initialize localStorage
+        if (!localStorage.getItem('appointments')) {
+            localStorage.setItem('appointments', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('reviews')) {
+            localStorage.setItem('reviews', JSON.stringify([
+                {
+                    name: "محمد رضایی",
+                    rating: "5",
+                    comment: "دکتر محمدی بسیار حرفه‌ای و دلسوز هستند. تشخیص دقیق و درمان مؤثری برای مشکل قلبی من ارائه دادند.",
+                    date: "1402/05/15"
+                },
+                {
+                    name: "فاطمه احمدی",
+                    rating: "4",
+                    comment: "مطب بسیار تمیز و مجهز، وقت‌شناسی عالی و برخورد محترمانه. از تجربه ویزیت راضی بودم.",
+                    date: "1402/04/22"
+                }
+            ]));
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-menu-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Slider Functionality
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function pauseSlider() {
+            clearInterval(slideInterval);
+        }
+
+        // Event listeners for dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                pauseSlider();
+                currentSlide = parseInt(e.target.dataset.slide);
+                showSlide(currentSlide);
+                startSlider();
+            });
+        });
+
+        // Pause on hover
+        const sliderContainer = document.querySelector('.slider');
+        sliderContainer.addEventListener('mouseenter', pauseSlider);
+        sliderContainer.addEventListener('mouseleave', startSlider);
+
+        // Initial display
+        showSlide(currentSlide);
+        startSlider();
+
+        // Disease Cards Toggle
+        document.querySelectorAll('.disease-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const card = header.parentElement;
+                card.classList.toggle('active');
+            });
+        });
+
+        // Appointment Form
+        const appointmentForm = document.getElementById('appointment-form');
+        const appointmentMessage = document.getElementById('appointment-message');
+
+        appointmentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = appointmentForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> در حال ارسال...';
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const datetime = document.getElementById('datetime').value;
+
+            setTimeout(() => {
+                const appointments = JSON.parse(localStorage.getItem('appointments'));
+                appointments.push({ name, phone, email, datetime });
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+
+                appointmentMessage.classList.remove('hidden');
+                appointmentForm.reset();
+
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-check ml-2"></i> ثبت نوبت';
+
+                setTimeout(() => {
+                    appointmentMessage.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+
+        // Review Form
+        const reviewForm = document.getElementById('review-form');
+        
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('review-name').value;
+            const rating = document.getElementById('review-rating').value;
+            const comment = document.getElementById('review-comment').value;
+
+            const reviews = JSON.parse(localStorage.getItem('reviews'));
+            reviews.unshift({ 
+                name, 
+                rating, 
+                comment, 
+                date: new Date().toLocaleDateString('fa-IR') 
+            });
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+
+            reviewForm.reset();
+            updateReviews();
+        });
+
+        // Update Reviews Display
+        function updateReviews() {
+            const reviewsList = document.getElementById('reviews-list');
+            const reviews = JSON.parse(localStorage.getItem('reviews'));
+            reviewsList.innerHTML = '';
+
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = '<p class="text-center text-gray-600 col-span-full">هنوز نظری ثبت نشده است. اولین نظر را شما ثبت کنید!</p>';
+                return;
+            }
+
+            reviews.forEach(review => {
+                const div = document.createElement('div');
+                div.className = 'review';
+                
+                const stars = '⭐️'.repeat(parseInt(review.rating));
+                
+                div.innerHTML = `
+                    <div class="review-header">
+                        <span class="review-name">${review.name}</span>
+                        <span class="review-rating">${stars}</span>
+                    </div>
+                    <p class="review-text">${review.comment}</p>
+                    <p class="review-date">${review.date}</p>
+                `;
+                
+                reviewsList.appendChild(div);
+            });
+        }
+
+        // Scroll to Top Button
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize reviews on page load
+        updateReviews();
+    </script>
+</body>
+</html>
